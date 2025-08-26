@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BioPage – Dashboard (Static UI)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="profile">
+          <div class="avatar">!</div>
+          <div class="profile-meta">
+            <div class="nick">/!</div>
+            <div class="rank">#1</div>
+          </div>
+        </div>
+
+        <nav class="menu">
+          <a class="menu-item active" href="#">
+            <span class="icon">🏠</span>
+            <span>Profile</span>
+          </a>
+          <a class="menu-item" href="#">
+            <span class="icon">🎛️</span>
+            <span>Customize</span>
+          </a>
+          <a class="menu-item" href="#">
+            <span class="icon">💬</span>
+            <span>Socials</span>
+          </a>
+          <a class="menu-item" href="#">
+            <span class="icon">🏅</span>
+            <span>Badges</span>
+          </a>
+          <a class="menu-item" href="#">
+            <span class="icon">📈</span>
+            <span>Analytics</span>
+          </a>
+          <a class="menu-item" href="#">
+            <span class="icon">⚙️</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-card">
+          <div class="card-title">Join the Discord</div>
+          <p class="card-desc">
+            Join the community and view other people's profiles.
+          </p>
+          <button class="btn btn-primary w-full">Join</button>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="card-title">cashout Premium</div>
+          <p class="card-desc">Premium is available for $4.99<br />Lifetime</p>
+          <button class="btn w-full">Try Premium</button>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="main">
+        <header class="main-header">
+          <h1>Profile Customization</h1>
+          <button class="btn btn-primary">Save Changes</button>
+        </header>
+
+        <!-- Profile Picture + Banner URL card -->
+        <section class="card">
+          <div class="row gap-xl align-start">
+            <div class="pfp">
+              <div class="pfp-image">
+                <label for="upload-pfp" class="upload-label">
+                  <img
+                    id="pfp-preview"
+                    src="https://via.placeholder.com/84x84.png?text=+"
+                    alt="pfp"
+                  />
+                </label>
+                <input
+                  type="file"
+                  id="upload-pfp"
+                  accept="image/*"
+                  style="display: none"
+                  onchange="previewImage(event)"
+                />
+              </div>
+              <label class="label">Profile Picture</label>
+              <input
+                class="input"
+                id="pfp-url"
+                placeholder="Image URL will appear here"
+              />
+            </div>
+
+            <div class="flex-1">
+              <label class="label">Banner</label>
+              <input class="input" placeholder="Enter Banner URL" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Customize fields card -->
+        <section class="card">
+          <div class="field">
+            <label class="label">Display Name</label>
+            <input class="input" value="shadow" />
+          </div>
+
+          <div class="field">
+            <label class="label">Description</label>
+            <div class="input-with-addon">
+              <input class="input" value="owner @ cashout.lol" />
+              <span class="addon">T</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">Audio URL</label>
+            <div class="input-with-addon">
+              <input
+                class="input"
+                value="https://pub-edd2122b0d1743e3b2e26959abba5654.r2.dev/youtube_ZayCRU3KXBU_audio.mp3"
+              />
+              <button class="icon-btn" title="Play"><span>🔊</span></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label">Background URL</label>
+            <div class="input-with-addon">
+              <input class="input" placeholder="Enter background URL" />
+              <button class="icon-btn" title="Upload"><span>🗂️</span></button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      function previewImage(event) {
+        const file = event.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            document.getElementById("pfp-preview").src = e.target.result;
+            document.getElementById("pfp-url").value = e.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+    </script>
+  </body>
+</html>
